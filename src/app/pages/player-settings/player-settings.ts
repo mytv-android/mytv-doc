@@ -255,6 +255,17 @@ import { DocShot } from '../../shared/doc-shot';
             </td>
           </tr>
           <tr>
+            <td>换面重建解码器</td>
+            <td>
+              开 / 关（默认），<b>仅 Media3</b>。开启后切换输出画面（翻页、进详情、播放页与选台面板交接）时释放并重建视频解码器，
+              不再给在役解码器换 Surface。部分 SoC（Amlogic / NVT / TPV）不支持运行期换面，不重建会黑屏或播放失败——
+              logcat 里是 MediaCodec.setOutputSurface 抛 IllegalArgumentException、紧接着 Decoder init failed 与
+              BufferQueue already connected(-22)；这类机型重建后即恢复正常。
+              代价是每次换面多一次解码器初始化，起播略慢。检测到相关解码器时默认开启。
+              属设备本地设置，不参与云同步；下一次解码器初始化时生效。
+            </td>
+          </tr>
+          <tr>
             <td>优先选 AAC 音轨（原 AAC 优先）</td>
             <td>
               开 / 关（默认）。多音轨时优先选择兼容性更好的 AAC。<b>Media3、IJK 生效</b>；
